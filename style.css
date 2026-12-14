@@ -1,0 +1,29 @@
+:root { --bg: #071512; --panel: #0d2620; --gold: #d4af37; --gold-soft: #f3d77a; --text: #ece6d6; --muted: #a9a28d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 50% 0%, #12382f 0%, var(--bg) 60%); color: var(--text);
+       font: 17px/1.7 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; min-height: 100vh; }
+a { color: var(--gold-soft); }
+header { display: flex; align-items: center; gap: 14px; max-width: 860px; margin: 0 auto; padding: 22px 20px; }
+header img { width: 52px; height: 52px; border-radius: 50%; }
+header .name { font-weight: 700; letter-spacing: 2px; color: var(--gold); font-size: 20px; text-decoration: none; }
+nav { margin-left: auto; display: flex; gap: 18px; font-size: 15px; }
+nav a { color: var(--text); text-decoration: none; opacity: .85; }
+nav a:hover { opacity: 1; color: var(--gold-soft); }
+main { max-width: 860px; margin: 0 auto; padding: 10px 20px 60px; }
+.hero { text-align: center; padding: 40px 0 30px; }
+.hero img { width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.hero h1 { font-size: 40px; margin: 22px 0 6px; color: var(--gold); letter-spacing: 3px; }
+.hero .ar { font-size: 26px; color: var(--gold-soft); margin: 0; }
+.hero p.lead { font-size: 19px; color: var(--text); max-width: 620px; margin: 16px auto 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 30px 0; }
+.card { background: var(--panel); border: 1px solid rgba(212,175,55,.25); border-radius: 14px; padding: 20px; }
+.card h3 { margin: 0 0 6px; color: var(--gold-soft); font-size: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+.btn { background: var(--gold); color: #10241e; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+.btn.alt { background: transparent; color: var(--gold-soft); border: 1px solid var(--gold); }
+.doc h1 { color: var(--gold); font-size: 32px; margin-bottom: 0; }
+.doc .updated { color: var(--muted); margin-top: 4px; }
+.doc h2 { color: var(--gold-soft); font-size: 21px; margin-top: 32px; }
+footer { border-top: 1px solid rgba(212,175,55,.2); text-align: center; color: var(--muted); font-size: 14px; padding: 22px 20px; }
+footer a { margin: 0 8px; }
