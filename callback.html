@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connected – Imaan Daily Uploader</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Imaan Daily logo">
+  <a class="name" href="./">IMAAN DAILY</a>
+</header>
+<main class="doc">
+  <h1 id="title">Imaan Daily Uploader</h1>
+  <p id="msg">Waiting for sign-in result…</p>
+  <p><input id="code" readonly style="width:100%;font-size:16px;padding:10px;display:none"></p>
+  <p><button id="copy" class="btn" style="border:0;cursor:pointer;display:none">Copy code</button></p>
+</main>
+<script>
+  // Shows the one-time authorization code so the channel owner can paste it into the uploader.
+  // Nothing is stored or sent anywhere by this page.
+  var q = new URLSearchParams(location.search);
+  var msg = document.getElementById('msg'), box = document.getElementById('code'), btn = document.getElementById('copy');
+  if (q.get('code')) {
+    document.getElementById('title').textContent = 'Account connected';
+    msg.textContent = 'Copy this code and paste it into the Imaan Daily Uploader on your computer. It expires in a few minutes.';
+    box.value = q.get('code'); box.style.display = ''; btn.style.display = '';
+    btn.onclick = function () { box.select(); navigator.clipboard.writeText(box.value); btn.textContent = 'Copied'; };
+  } else if (q.get('error')) {
+    document.getElementById('title').textContent = 'Not connected';
+    msg.textContent = 'Sign-in was cancelled or failed: ' + (q.get('error_description') || q.get('error'));
+  } else {
+    msg.textContent = 'This page completes the sign-in for the Imaan Daily Uploader.';
+  }
+</script>
+</body>
+</html>
